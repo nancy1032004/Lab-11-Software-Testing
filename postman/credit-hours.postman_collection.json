@@ -1,0 +1,320 @@
+{
+  "info": {
+    "name": "REQ-1 credit hours",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TC-01 REQ-1 12 credits (lower boundary) accepted",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('ok flag matches', function () { pm.expect(pm.response.json().ok).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":12}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/registration/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registration",
+            "validate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-02 REQ-1 15 credits (representative valid) accepted",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('ok flag matches', function () { pm.expect(pm.response.json().ok).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":15}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/registration/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registration",
+            "validate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-03 REQ-1 18 credits (upper boundary) accepted",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('ok flag matches', function () { pm.expect(pm.response.json().ok).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":18}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/registration/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registration",
+            "validate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-04 REQ-1 11 credits regular student rejected",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('ok flag matches', function () { pm.expect(pm.response.json().ok).to.eql(false); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":11}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/registration/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registration",
+            "validate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-05 REQ-1 19 credits rejected",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('ok flag matches', function () { pm.expect(pm.response.json().ok).to.eql(false); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":19}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/registration/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registration",
+            "validate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-06 REQ-1 11 credits final-semester WITH approval accepted",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('ok flag matches', function () { pm.expect(pm.response.json().ok).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":11,\"finalSemester\":true,\"advisorApproval\":true}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/registration/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registration",
+            "validate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-07 REQ-1 11 credits final-semester WITHOUT approval rejected",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('ok flag matches', function () { pm.expect(pm.response.json().ok).to.eql(false); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":11,\"finalSemester\":true,\"advisorApproval\":false}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/registration/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registration",
+            "validate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-08 REQ-1 11 credits NOT final-semester, approval flag alone rejected",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('ok flag matches', function () { pm.expect(pm.response.json().ok).to.eql(false); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":11,\"finalSemester\":false,\"advisorApproval\":true}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/registration/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registration",
+            "validate"
+          ]
+        }
+      }
+    }
+  ]
+}

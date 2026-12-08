@@ -1,0 +1,16 @@
+{
+  "name": "lab11-ai-assisted-testing",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node app/server.js",
+    "test:api": "start-server-and-test start http://localhost:3000/health \"newman run postman/credit-hours.postman_collection.json --env-var baseUrl=http://localhost:3000\"",
+    "test:ui": "playwright test",
+    "test": "npm run test:api && npm run test:ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "newman": "^6.2.0",
+    "start-server-and-test": "^2.0.8"
+  }
+}

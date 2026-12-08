@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Demo Shop</title></head>
+<body>
+<h1>Demo Shop</h1>
+<p>Signed in as <strong>demo.student</strong> (sanitized test account)</p>
+<section aria-label="Products">
+  <article aria-label="Notebook"><h2>Notebook</h2><button type="button" id="add">Add to cart</button></article>
+</section>
+<a href="#cart" id="cartlink">Cart (<span id="count" data-testid="cart-count">0</span>)</a>
+<section aria-label="Cart"><h2>Your cart</h2><ul id="items"></ul><p id="empty">Cart is empty</p></section>
+<script>
+let n=0;
+document.getElementById('add').addEventListener('click', async()=>{
+  const p=(await (await fetch('/api/products')).json())[0];
+  n++; document.getElementById('count').textContent=n;
+  const li=document.createElement('li'); li.textContent=p.name;
+  document.getElementById('items').appendChild(li);
+  document.getElementById('empty').hidden=true;
+});
+</script></body></html>
